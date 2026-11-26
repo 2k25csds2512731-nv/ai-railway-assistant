@@ -311,6 +311,44 @@ body {
     gap: 10px;
 }
 
+.voice-controls {
+    padding: 0 12px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.voice-controls label {
+    color: #65728a;
+    font-size: 13px;
+}
+
+.voice-controls select,
+.voice-controls button {
+    border: 1px solid #d6deeb;
+    border-radius: 8px;
+    padding: 9px 12px;
+    background: white;
+    color: #0757a6;
+    cursor: pointer;
+}
+
+.voice-controls button:hover {
+    background: #edf3fc;
+}
+
+.voice-note {
+    margin: 0;
+    padding: 0 14px 14px;
+    color: #65728a;
+    font-size: 12px;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
 .about-section {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
@@ -424,6 +462,22 @@ footer {
     max-height: 300px;
     margin-top: 20px;
     border-radius: 10px;
+}
+
+.ticket-candidates {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.ticket-candidates button {
+    border: 1px solid #0879dc;
+    border-radius: 8px;
+    padding: 9px 14px;
+    background: #edf3fc;
+    color: #0757a6;
+    cursor: pointer;
 }
 
 .remove-button {

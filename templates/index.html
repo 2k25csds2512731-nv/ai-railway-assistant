@@ -22,8 +22,7 @@
                 <p class="eyebrow">YOUR PERSONAL RAILWAY COMPANION</p>
                 <h1>Make your train journey <span>smarter.</span></h1>
                 <p class="hero-text">
-                    Search train information and get simple railway guidance
-                    from one place.
+                    Search a train by number for live running status and get simple railway guidance.
                 </p>
                 <a class="primary-button" href="#search">Find Your Train</a>
             </div>
@@ -66,21 +65,24 @@
                 </label>
 
                 <div id="ticketPreview" class="ticket-preview"></div>
+                <p id="ticketStatus" class="message" aria-live="polite"></p>
+                <div id="ticketCandidates" class="ticket-candidates"></div>
 
                 <button id="removeTicket" class="remove-button" hidden>
                     Remove Image
                 </button>
+                <p class="voice-note">Ticket text is read in your browser; the image is not uploaded. Check the detected train number before relying on its status.</p>
             </div>
         </section>
         <section class="section" id="search">
             <div class="section-heading">
                 <p class="eyebrow">PLAN YOUR JOURNEY</p>
                 <h2>Search Train Details</h2>
-                <p>Enter a train number to view information from our demo database.</p>
+                <p>Enter a train number to check its current or next run.</p>
             </div>
 
             <div class="search-box">
-                <input type="text" id="trainNumber" placeholder="Enter train number (e.g. 22436)">
+                <input type="text" id="trainNumber" maxlength="6" placeholder="Enter train number (e.g. 22436)">
                 <button id="searchButton">Search Train</button>
             </div>
             <p id="searchMessage" class="message" aria-live="polite"></p>
@@ -91,11 +93,11 @@
             <div class="section-heading">
                 <p class="eyebrow">HERE TO HELP</p>
                 <h2>Railway Chat Assistant</h2>
-                <p>Ask a question about tickets, platforms, schedules or missed trains.</p>
+                <p>Type or speak in Hindi or English about tickets, platforms, schedules or missed trains.</p>
             </div>
 
             <div class="chat-box">
-                <div class="chat-heading">🤖 Railway Assistant <span>Demo mode</span></div>
+                <div class="chat-heading">🤖 Railway Assistant <span>Chat + Voice</span></div>
                 <div id="chatMessages" class="chat-messages" aria-live="polite">
                     <div class="chat-message bot">
                         Hello! I am your Railway Assistant. Ask me a railway-related question.
@@ -105,6 +107,16 @@
                     <input type="text" id="chatInput" placeholder="Type your question..." autocomplete="off">
                     <button type="submit">Send</button>
                 </form>
+                <div class="voice-controls">
+                    <label for="voiceLanguage">Voice language</label>
+                    <select id="voiceLanguage" aria-label="Voice language">
+                        <option value="hi-IN">Hindi</option>
+                        <option value="en-IN">English (India)</option>
+                    </select>
+                    <button type="button" id="voiceButton">🎙 Speak</button>
+                    <button type="button" id="readReplyButton">🔊 Read latest reply</button>
+                </div>
+                <p class="voice-note">Microphone permission is needed. Depending on your browser, speech recognition may use an online service.</p>
             </div>
         </section>
 
@@ -120,9 +132,9 @@
             <div class="notice">
                 <strong>Important demo notice</strong>
                 <p>
-                    Train details in this project are sample records. Live location,
-                    delay and platform information are not connected.
-                    Always verify travel information through official railway sources.
+                    Live running status uses a third-party provider when configured;
+                    otherwise the app shows sample data. Verify critical travel
+                    information through official railway sources.
                 </p>
             </div>
         </section>
@@ -132,6 +144,7 @@
         <p>AI Railway Assistant | B.Tech Mini Project</p>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js"></script>
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
 </html>
