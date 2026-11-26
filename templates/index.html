@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Railway Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <a class="brand" href="/">🚆 AI Railway Assistant</a>
+        <nav>
+            <a href="#search">Train Search</a>
+            <a href="#assistant">AI Assistant</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">YOUR PERSONAL RAILWAY COMPANION</p>
+                <h1>Make your train journey <span>smarter.</span></h1>
+                <p class="hero-text">
+                    Search train information and get simple railway guidance
+                    from one place.
+                </p>
+                <a class="primary-button" href="#search">Find Your Train</a>
+            </div>
+            <div class="train-art" aria-label="Train illustration">🚄</div>
+        </section>
+
+        <section class="features">
+            <article class="feature-card">
+                <div class="feature-icon">🔎</div>
+                <h3>Train Search</h3>
+                <p>Find a train using its train number.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>Chat Assistant</h3>
+                <p>Ask basic questions about your journey.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon">🧭</div>
+                <h3>Smart Guidance</h3>
+                <p>Get helpful suggestions for common travel problems.</p>
+            </article>
+        </section>
+        <section class="section" id="ticket-upload">
+            <div class="section-heading">
+                <p class="eyebrow">SMART TICKET SCANNER</p>
+                <h2>Upload Your Train Ticket</h2>
+                <p>Upload your railway ticket to get started with your journey.</p>
+            </div>
+
+            <div class="upload-box">
+                <div class="upload-icon">🎫</div>
+                <h3>Upload Ticket Image</h3>
+                <p>Select your railway ticket image (JPG, PNG or JPEG).</p>
+
+                <input type="file" id="ticketInput" accept="image/png, image/jpeg">
+
+                <label for="ticketInput" class="upload-button">
+                    Choose Ticket Image
+                </label>
+
+                <div id="ticketPreview" class="ticket-preview"></div>
+
+                <button id="removeTicket" class="remove-button" hidden>
+                    Remove Image
+                </button>
+            </div>
+        </section>
+        <section class="section" id="search">
+            <div class="section-heading">
+                <p class="eyebrow">PLAN YOUR JOURNEY</p>
+                <h2>Search Train Details</h2>
+                <p>Enter a train number to view information from our demo database.</p>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="trainNumber" placeholder="Enter train number (e.g. 22436)">
+                <button id="searchButton">Search Train</button>
+            </div>
+            <p id="searchMessage" class="message" aria-live="polite"></p>
+            <div id="trainResult"></div>
+        </section>
+
+        <section class="section assistant-section" id="assistant">
+            <div class="section-heading">
+                <p class="eyebrow">HERE TO HELP</p>
+                <h2>Railway Chat Assistant</h2>
+                <p>Ask a question about tickets, platforms, schedules or missed trains.</p>
+            </div>
+
+            <div class="chat-box">
+                <div class="chat-heading">🤖 Railway Assistant <span>Demo mode</span></div>
+                <div id="chatMessages" class="chat-messages" aria-live="polite">
+                    <div class="chat-message bot">
+                        Hello! I am your Railway Assistant. Ask me a railway-related question.
+                    </div>
+                </div>
+                <form id="chatForm" class="chat-form">
+                    <input type="text" id="chatInput" placeholder="Type your question..." autocomplete="off">
+                    <button type="submit">Send</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="section about-section" id="about">
+            <div>
+                <p class="eyebrow">ABOUT THE PROJECT</p>
+                <h2>Travel with better information.</h2>
+                <p>
+                    AI Railway Assistant is a student mini project that demonstrates
+                    train searching, database connectivity and a basic rule-based chatbot.
+                </p>
+            </div>
+            <div class="notice">
+                <strong>Important demo notice</strong>
+                <p>
+                    Train details in this project are sample records. Live location,
+                    delay and platform information are not connected.
+                    Always verify travel information through official railway sources.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>AI Railway Assistant | B.Tech Mini Project</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
